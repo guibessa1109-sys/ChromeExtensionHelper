@@ -1,0 +1,206 @@
+/* GBDev Extension v1 — options.css (Dashboard) */
+
+html, body { height: 100%; }
+body { min-height: 100vh; }
+
+.gb-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* --- Sidebar --- */
+.gb-sidebar {
+  width: var(--gb-sidebar-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 14px;
+  border-right: 1px solid var(--gb-border-soft);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.gb-glass {
+  background: var(--gb-glass-bg);
+  backdrop-filter: blur(var(--gb-glass-blur));
+  -webkit-backdrop-filter: blur(var(--gb-glass-blur));
+}
+
+.gb-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 18px 8px;
+  border-bottom: 1px solid var(--gb-border-soft);
+  margin-bottom: 14px;
+}
+
+.gb-nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+
+.gb-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--gb-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 12px;
+  border-radius: var(--gb-radius-md);
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--gb-t-fast) var(--gb-ease), color var(--gb-t-fast) var(--gb-ease), transform var(--gb-t-fast) var(--gb-ease);
+}
+.gb-nav-item:hover { background: var(--gb-bg-2); color: var(--gb-text-primary); transform: translateX(2px); }
+.gb-nav-item.active {
+  background: var(--gb-gradient-primary);
+  color: #0b0f14;
+  font-weight: 700;
+  box-shadow: var(--gb-shadow-neon);
+}
+
+.gb-nav-group-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gb-text-muted);
+  padding: 14px 12px 4px 12px;
+}
+.gb-nav-group-label:first-of-type { padding-top: 8px; }
+
+.gb-nav-item {
+  position: relative;
+}
+.gb-nav-dot {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gb-accent-blue);
+  box-shadow: 0 0 6px rgba(88, 166, 255, 0.7);
+}
+
+.gb-manual-steps {
+  margin: 12px 0 0 0;
+  padding-left: 20px;
+  font-size: 12.5px;
+  color: var(--gb-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gb-manual-steps code {
+  background: var(--gb-bg-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: var(--gb-font-mono);
+  font-size: 11.5px;
+}
+
+.gb-sidebar-footer {
+  display: flex;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gb-border-soft);
+}
+
+/* --- Conteúdo principal --- */
+.gb-content {
+  flex: 1;
+  padding: 32px 40px;
+  max-width: 1180px;
+}
+
+.gb-section-header { margin-bottom: 22px; }
+.gb-section-header h1 { font-size: 22px; margin: 0 0 6px 0; }
+.gb-section-header p { margin: 0; font-size: 13px; max-width: 620px; }
+
+/* --- Grids --- */
+.gb-grid { display: grid; gap: 16px; }
+.gb-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.gb-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.gb-grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1000px) {
+  .gb-grid-2, .gb-grid-3, .gb-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* --- Cards da home --- */
+.gb-home-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gb-home-card .icon { font-size: 22px; }
+.gb-home-card strong { font-size: 14px; }
+.gb-home-card span.desc { font-size: 12px; color: var(--gb-text-secondary); }
+
+/* --- Notice / aviso --- */
+.gb-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--gb-text-secondary);
+  border-left: 3px solid var(--gb-accent-orange);
+}
+
+/* --- Dropzone (conversor) --- */
+.gb-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 34px 16px;
+  border: 1.5px dashed var(--gb-border);
+  border-radius: var(--gb-radius-md);
+  cursor: pointer;
+  transition: border-color var(--gb-t-fast) var(--gb-ease), background var(--gb-t-fast) var(--gb-ease);
+  text-align: center;
+}
+.gb-dropzone:hover, .gb-dropzone.dragover {
+  border-color: var(--gb-accent-blue);
+  background: rgba(88, 166, 255, 0.06);
+}
+
+/* --- Fila de conversão --- */
+.gb-queue-item {
+  border: 1px solid var(--gb-border);
+  border-radius: var(--gb-radius-md);
+  padding: 10px 12px;
+  background: var(--gb-bg-1);
+}
+.gb-queue-item .meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+.gb-progress-track { width: 100%; height: 6px; border-radius: var(--gb-radius-pill); background: var(--gb-bg-2); overflow: hidden; }
+.gb-progress-fill { height: 100%; background: var(--gb-gradient-primary); transition: width 180ms var(--gb-ease); }
+.gb-queue-item .actions { display: flex; gap: 6px; margin-top: 8px; }
+
+/* --- Tabela de logs --- */
+.gb-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.gb-table th { text-align: left; color: var(--gb-text-secondary); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--gb-border); }
+.gb-table td { padding: 8px 10px; border-bottom: 1px solid var(--gb-border-soft); vertical-align: top; }
+.gb-table tr:hover td { background: var(--gb-bg-2); }
+
+.gb-hr { border: none; border-top: 1px solid var(--gb-border-soft); margin: 14px 0; }
+
+.gb-list { list-style: none; padding: 0; margin: 10px 0 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+.gb-list li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--gb-border-soft); }
+
+/* --- Miniaturas de captura de tela --- */
+.gb-shot-thumb {
+  border: 1px solid var(--gb-border);
+  border-radius: var(--gb-radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--gb-bg-1);
+  transition: transform var(--gb-t-fast) var(--gb-ease), border-color var(--gb-t-fast) var(--gb-ease);
+}
+.gb-shot-thumb:hover { transform: translateY(-2px); border-color: var(--gb-accent-blue); }
+.gb-shot-thumb img { width: 100%; height: 90px; object-fit: cover; display: block; }
+.gb-shot-thumb .caption { font-size: 10.5px; padding: 6px 8px; color: var(--gb-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

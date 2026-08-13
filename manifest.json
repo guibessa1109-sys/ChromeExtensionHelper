@@ -1,0 +1,86 @@
+{
+  "manifest_version": 3,
+  "name": "GBDev Extension v2",
+  "short_name": "GBDev",
+  "version": "2.2.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "pt_BR",
+  "author": "GBDev",
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "GBDev Extension v2"
+  },
+
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+
+  "options_page": "options/options.html",
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["scripts/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "activeTab",
+    "scripting",
+    "notifications",
+    "contextMenus",
+    "offscreen",
+    "tabCapture",
+    "alarms",
+    "clipboardWrite",
+    "webNavigation"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "commands": {
+    "toggle-dashboard": {
+      "suggested_key": { "default": "Ctrl+Shift+G", "mac": "Command+Shift+G" },
+      "description": "__MSG_cmdOpenDashboard__"
+    },
+    "quick-volume-boost": {
+      "suggested_key": { "default": "Ctrl+Shift+V", "mac": "Command+Shift+V" },
+      "description": "__MSG_cmdQuickBoost__"
+    }
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https:; worker-src 'self'; style-src 'self' 'unsafe-inline';"
+  },
+
+  "web_accessible_resources": [
+    {
+      "resources": ["workers/*", "assets/*", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+
+  "minimum_chrome_version": "116"
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GBDev Extension v2</title>
+  <link rel="stylesheet" href="../styles/variables.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="gb-splash" id="splash">
+    <div class="gb-splash-logo"></div>
+    <span class="gb-splash-text">GBDev Extension v2</span>
+  </div>
+
+  <header class="gb-popup-header">
+    <div class="gb-row gb-gap-sm">
+      <img src="../icons/icon32.png" width="22" height="22" alt="" />
+      <strong>GBDev</strong>
+    </div>
+    <div class="gb-row gb-gap-xs">
+      <button class="gb-btn gb-btn-icon gb-btn-ghost" id="btnTheme" data-gb-tooltip="Alternar tema" aria-label="Alternar tema">🎨</button>
+      <button class="gb-btn gb-btn-icon gb-btn-ghost" id="btnDashboard" data-gb-tooltip="Abrir dashboard completo" aria-label="Abrir dashboard completo">⛶</button>
+    </div>
+  </header>
+
+  <main class="gb-popup-main gb-stagger">
+    <!-- Banner de atualização disponível (aparece só quando há algo novo) -->
+    <section class="gb-card gb-row gb-hidden" id="updateBanner" style="justify-content:space-between; border-left: 3px solid var(--gb-accent-blue);">
+      <span class="gb-row gb-gap-xs" style="font-size:12px;"><span>⬆️</span><span id="updateBannerText">Nova versão disponível</span></span>
+      <button class="gb-btn gb-btn-ghost" id="btnViewUpdate">Ver</button>
+    </section>
+
+    <!-- Card: Volume Booster rápido -->
+    <section class="gb-card">
+      <div class="gb-row" style="justify-content: space-between;">
+        <span class="gb-row gb-gap-xs"><span>🔊</span><strong data-i18n="volumeTitle">Volume Booster</strong></span>
+        <span class="gb-badge" id="volumeValueBadge">100%</span>
+      </div>
+      <input type="range" min="0" max="300" step="5" value="100" class="gb-slider" id="volumeSlider" style="margin-top:12px;" />
+      <div class="gb-row gb-gap-xs" id="volumePresets" style="margin-top:10px; flex-wrap: wrap;"></div>
+      <p class="gb-text-muted" style="font-size:11px; margin-top:8px;" data-i18n="volumeWarning">
+        Volumes acima de 100% podem causar distorção ou danificar fones e alto-falantes. Use com moderação.
+      </p>
+    </section>
+
+    <!-- Card: Modo Escuro rápido -->
+    <section class="gb-card gb-row" style="justify-content:space-between;">
+      <span class="gb-row gb-gap-xs"><span>🌙</span><strong data-i18n="navDarkMode">Modo Escuro</strong></span>
+      <button class="gb-btn gb-btn-ghost" id="btnQuickDarkMode">Alternar</button>
+    </section>
+
+    <!-- Card: Ações rápidas -->
+    <section class="gb-card">
+      <strong style="font-size:13px;">Acesso rápido</strong>
+      <div class="gb-quick-grid" style="margin-top:10px;">
+        <button class="gb-btn gb-quick-btn" id="navConverter"><span>🎬</span><span data-i18n="navConverter">Conversor</span></button>
+        <button class="gb-btn gb-quick-btn" id="navScreenshot"><span>📸</span><span data-i18n="navScreenshot">Captura</span></button>
+        <button class="gb-btn gb-quick-btn" id="navAi"><span>🤖</span><span data-i18n="navAi">Assistente IA</span></button>
+        <button class="gb-btn gb-quick-btn" id="navVpn"><span>🛡️</span><span data-i18n="navVpn">VPN</span></button>
+        <button class="gb-btn gb-quick-btn" id="navDns"><span>🌐</span><span data-i18n="navDns">DNS</span></button>
+        <button class="gb-btn gb-quick-btn" id="navSettings"><span>⚙️</span><span data-i18n="navSettings">Config.</span></button>
+      </div>
+    </section>
+
+    <!-- Status -->
+    <section class="gb-card gb-row" style="justify-content: space-between; font-size:12px;">
+      <span class="gb-text-secondary">GBDev Extension v2</span>
+      <span class="gb-badge gb-badge-ok" id="statusBadge">● ativo</span>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

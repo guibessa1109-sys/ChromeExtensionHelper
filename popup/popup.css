@@ -1,0 +1,51 @@
+/* GBDev Extension v1 — popup.css */
+
+body {
+  width: var(--gb-popup-w);
+  min-height: var(--gb-popup-h);
+  overflow-x: hidden;
+}
+
+.gb-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gb-border-soft);
+  position: sticky;
+  top: 0;
+  background: rgba(13, 17, 23, 0.55);
+  backdrop-filter: blur(10px);
+  z-index: 5;
+}
+
+.gb-popup-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+#volumePresets .gb-btn {
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+#volumePresets .gb-btn.active {
+  background: var(--gb-gradient-primary);
+  color: #0b0f14;
+  border-color: transparent;
+}
+
+.gb-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gb-quick-btn {
+  flex-direction: column;
+  gap: 4px !important;
+  font-size: 10.5px;
+  padding: 10px 6px;
+}
+.gb-quick-btn span:first-child { font-size: 17px; }

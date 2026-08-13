@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GBDev Extension v2 — Dashboard</title>
+  <link rel="stylesheet" href="../styles/variables.css" />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="gb-splash" id="splash">
+    <div class="gb-splash-logo"></div>
+    <span class="gb-splash-text">GBDev Extension v2</span>
+  </div>
+
+  <div class="gb-shell">
+    <aside class="gb-sidebar gb-glass">
+      <div class="gb-sidebar-brand">
+        <img src="../icons/icon48.png" width="28" height="28" alt="" />
+        <div>
+          <strong>GBDev</strong>
+          <div class="gb-text-muted" style="font-size:10px;" id="sidebarVersionLabel">Extension v2.2.0</div>
+        </div>
+      </div>
+
+      <nav class="gb-nav" id="mainNav">
+        <button class="gb-nav-item active" data-section="home"><span>🏠</span><span data-i18n="navHome">Início</span></button>
+
+        <div class="gb-nav-group-label">Ferramentas</div>
+        <button class="gb-nav-item" data-section="converter"><span>🎬</span><span data-i18n="navConverter">Conversor</span></button>
+        <button class="gb-nav-item" data-section="volume"><span>🔊</span><span data-i18n="navVolume">Volume Booster</span></button>
+        <button class="gb-nav-item" data-section="screenshot"><span>📸</span><span data-i18n="navScreenshot">Captura de Tela</span></button>
+        <button class="gb-nav-item" data-section="darkmode"><span>🌙</span><span data-i18n="navDarkMode">Modo Escuro</span></button>
+        <button class="gb-nav-item" data-section="ai"><span>🤖</span><span data-i18n="navAi">Assistente IA</span></button>
+
+        <div class="gb-nav-group-label">Rede</div>
+        <button class="gb-nav-item" data-section="vpn"><span>🛡️</span><span data-i18n="navVpn">VPN</span></button>
+        <button class="gb-nav-item" data-section="dns"><span>🌐</span><span data-i18n="navDns">DNS</span></button>
+
+        <div class="gb-nav-group-label">Sistema</div>
+        <button class="gb-nav-item" data-section="settings"><span>⚙️</span><span data-i18n="navSettings">Configurações</span></button>
+        <button class="gb-nav-item" data-section="logs"><span>🧾</span><span data-i18n="navLogs">Logs</span></button>
+        <button class="gb-nav-item" data-section="updates"><span>⬆️</span><span data-i18n="navUpdates">Atualizações</span><span class="gb-nav-dot gb-hidden" id="navUpdatesDot"></span></button>
+        <button class="gb-nav-item" data-section="about"><span>ℹ️</span><span data-i18n="navAbout">Sobre</span></button>
+      </nav>
+
+      <div class="gb-sidebar-footer">
+        <button class="gb-btn gb-btn-ghost gb-btn-icon" id="btnThemeToggle" data-gb-tooltip="Alternar tema">🎨</button>
+        <button class="gb-btn gb-btn-ghost gb-btn-icon" id="btnContrastToggle" data-gb-tooltip="Alto contraste">◐</button>
+      </div>
+    </aside>
+
+    <main class="gb-content" id="content">
+
+      <!-- ===================== HOME ===================== -->
+      <section class="gb-section gb-stagger" data-section="home">
+        <header class="gb-section-header">
+          <h1 data-i18n="homeWelcomeTitle">Bem-vindo à GBDev Extension</h1>
+          <p class="gb-text-secondary" data-i18n="homeWelcomeSubtitle">Suas ferramentas, em um só lugar.</p>
+        </header>
+        <div class="gb-grid gb-grid-4" id="homeCards"></div>
+        <div class="gb-card" style="margin-top:18px;">
+          <strong style="font-size:13px;">Atividade recente</strong>
+          <ul class="gb-list" id="homeRecentActivity"></ul>
+        </div>
+      </section>
+
+      <!-- ===================== CONVERSOR ===================== -->
+      <section class="gb-section" data-section="converter" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="converterTitle">Conversor Universal (local)</h1>
+          <p class="gb-text-secondary" data-i18n="converterOfflineNotice">Conversão 100% local via WebAssembly (FFmpeg). Nenhum arquivo é enviado para servidores.</p>
+        </header>
+
+        <div class="gb-card gb-notice">
+          <span>ℹ️</span>
+          <span data-i18n="converterUrlDisabledNotice">Extração de vídeo/áudio de sites de streaming (YouTube, Instagram, TikTok, etc.) continua desativada por padrão — respeita direitos autorais e Termos de Uso das plataformas. O que existe abaixo é diferente: converter um link DIRETO de arquivo (algo que termina em .mp4, .mp3 etc. e que o servidor entrega como arquivo, não como página).</span>
+        </div>
+
+        <div class="gb-card">
+          <strong>Converter a partir de um link direto de arquivo</strong>
+          <p class="gb-text-muted" style="font-size:11px; margin-top:6px;">
+            Cole a URL direta de um arquivo de mídia (ex.: um .mp4 hospedado num servidor, CDN, ou storage próprio).
+            Não funciona para links de páginas de vídeo de plataformas de streaming — isso é bloqueado de propósito.
+          </p>
+          <div class="gb-row gb-gap-sm" style="margin-top:10px; flex-wrap:wrap;">
+            <input type="text" class="gb-input" id="converterUrlInput" placeholder="https://exemplo.com/arquivo.mp4" style="flex:1; min-width:220px;" />
+            <button class="gb-btn gb-btn-primary" id="btnConvertFromUrl">Baixar e converter</button>
+          </div>
+        </div>
+
+        <div class="gb-card">
+          <div class="gb-dropzone" id="dropZone" tabindex="0" role="button" aria-label="Selecionar arquivos para converter">
+            <span style="font-size:28px;">📥</span>
+            <strong data-i18n="converterDropHint">Arraste arquivos aqui ou clique para selecionar</strong>
+            <input type="file" id="fileInput" multiple hidden
+              accept=".mp4,.avi,.mkv,.mov,.webm,.flv,.aac,.wav,.ogg,.flac,.m4a" />
+          </div>
+          <div class="gb-row gb-gap-sm" style="margin-top:14px; justify-content:center;" id="targetFormatRow">
+            <label class="gb-text-secondary" for="targetFormat" style="font-size:12px;">Formato de saída:</label>
+            <select class="gb-select" id="targetFormat" style="width:auto;">
+              <option value="mp3">MP3</option>
+              <option value="mp4">MP4</option>
+              <option value="wav">WAV</option>
+              <option value="webm">WEBM</option>
+            </select>
+            <label class="gb-text-secondary" for="targetBitrate" style="font-size:12px; margin-left:10px;">Bitrate:</label>
+            <select class="gb-select" id="targetBitrate" style="width:auto;">
+              <option value="128">128 kbps</option>
+              <option value="192" selected>192 kbps</option>
+              <option value="256">256 kbps</option>
+              <option value="320">320 kbps</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="gb-card" style="margin-top:16px;">
+          <div class="gb-row" style="justify-content: space-between;">
+            <strong data-i18n="converterQueue">Fila de conversão</strong>
+            <button class="gb-btn gb-btn-ghost" id="btnClearFinished">Limpar concluídos</button>
+          </div>
+          <div id="queueList" class="gb-col gb-gap-sm" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="gb-card" style="margin-top:16px;">
+          <strong data-i18n="converterHistory">Histórico</strong>
+          <div id="historyList" class="gb-col gb-gap-xs" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <!-- ===================== VOLUME BOOSTER ===================== -->
+      <section class="gb-section" data-section="volume" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="volumeTitle">Volume Booster</h1>
+          <p class="gb-text-secondary" data-i18n="volumeWarning">Volumes acima de 100% podem causar distorção ou danificar fones e alto-falantes. Use com moderação.</p>
+        </header>
+
+        <div class="gb-grid gb-grid-2">
+          <div class="gb-card">
+            <strong>Controle da aba ativa</strong>
+            <div class="gb-row" style="justify-content:space-between; margin-top:10px;">
+              <span class="gb-text-secondary" id="activeTabTitle">—</span>
+              <span class="gb-badge" id="dashVolumeBadge">100%</span>
+            </div>
+            <input type="range" min="0" max="300" step="5" value="100" class="gb-slider" id="dashVolumeSlider" style="margin-top:12px;" />
+            <div class="gb-row gb-gap-xs" id="dashVolumePresets" style="margin-top:12px; flex-wrap:wrap;"></div>
+            <button class="gb-btn gb-btn-ghost" id="btnResetVolume" style="margin-top:12px;" data-i18n="volumeReset">Redefinir</button>
+          </div>
+
+          <div class="gb-card">
+            <strong>Equalizador (por aba)</strong>
+            <div class="gb-col gb-gap-md" style="margin-top:14px;">
+              <label class="gb-col gb-gap-xs">
+                <span class="gb-text-secondary" style="font-size:12px;">Graves</span>
+                <input type="range" min="-15" max="15" value="0" class="gb-slider" id="eqBass" />
+              </label>
+              <label class="gb-col gb-gap-xs">
+                <span class="gb-text-secondary" style="font-size:12px;">Agudos</span>
+                <input type="range" min="-15" max="15" value="0" class="gb-slider" id="eqTreble" />
+              </label>
+              <label class="gb-row gb-gap-sm">
+                <span class="gb-switch">
+                  <input type="checkbox" id="limiterToggle" checked />
+                  <span class="gb-switch-track"><span class="gb-switch-thumb"></span></span>
+                </span>
+                <span class="gb-text-secondary" style="font-size:12px;">Limiter (evita distorção)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="gb-card" style="margin-top:16px;">
+          <div class="gb-row" style="justify-content:space-between;">
+            <strong data-i18n="volumeGlobal">Aplicar a todas as abas</strong>
+            <button class="gb-btn gb-btn-primary" id="btnApplyGlobalVolume">Aplicar globalmente</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VPN ===================== -->
+      <section class="gb-section" data-section="vpn" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="vpnTitle">VPN</h1>
+        </header>
+        <div class="gb-card gb-notice">
+          <span>⚠️</span>
+          <span id="vpnNotice" data-i18n="vpnNotConfigured">Nenhum provedor de VPN configurado. Conecte uma conta de um provedor compatível em Configurações.</span>
+        </div>
+        <div class="gb-grid gb-grid-3" style="margin-top:16px;">
+          <div class="gb-card"><span class="gb-text-secondary" style="font-size:12px;">IP</span><div class="gb-mono" id="vpnIp">—</div></div>
+          <div class="gb-card"><span class="gb-text-secondary" style="font-size:12px;">Latência</span><div class="gb-mono" id="vpnLatency">—</div></div>
+          <div class="gb-card"><span class="gb-text-secondary" style="font-size:12px;">Velocidade</span><div class="gb-mono" id="vpnSpeed">—</div></div>
+          <div class="gb-card"><span class="gb-text-secondary" style="font-size:12px;">Tempo conectado</span><div class="gb-mono" id="vpnUptime">—</div></div>
+          <div class="gb-card"><span class="gb-text-secondary" style="font-size:12px;">Consumo</span><div class="gb-mono" id="vpnUsage">—</div></div>
+          <div class="gb-card"><span class="gb-text-secondary" style="font-size:12px;">Status</span><div id="vpnStatusBadge" class="gb-badge gb-badge-off">desconectado</div></div>
+        </div>
+        <div class="gb-row gb-gap-sm" style="margin-top:16px;">
+          <input class="gb-input" id="vpnServerSearch" placeholder="Buscar servidor / país..." style="max-width:260px;" />
+          <button class="gb-btn gb-btn-primary" id="btnVpnConnect" data-i18n="vpnConnect">Conectar</button>
+          <button class="gb-btn gb-btn-danger" id="btnVpnDisconnect" data-i18n="vpnDisconnect">Desconectar</button>
+        </div>
+      </section>
+
+      <!-- ===================== DNS ===================== -->
+      <section class="gb-section" data-section="dns" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="dnsTitle">DNS Seguro</h1>
+          <p class="gb-text-secondary" data-i18n="dnsNotice">O Chrome não permite que extensões alterem o DNS diretamente. Use este painel para testar provedores e abrir a configuração nativa de DNS-over-HTTPS do navegador.</p>
+        </header>
+        <div class="gb-row gb-gap-sm" style="margin-bottom:14px;">
+          <button class="gb-btn gb-btn-primary" id="btnTestAllDns" data-i18n="dnsTestSpeed">Testar velocidade</button>
+          <button class="gb-btn" id="btnOpenDnsSettings" data-i18n="dnsOpenSettings">Abrir configurações de DNS do Chrome</button>
+        </div>
+        <div class="gb-grid gb-grid-3" id="dnsProviderCards"></div>
+      </section>
+
+      <!-- ===================== CAPTURA DE TELA (novo) ===================== -->
+      <section class="gb-section" data-section="screenshot" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="screenshotTitle">Captura de Tela</h1>
+          <p class="gb-text-secondary" data-i18n="screenshotSubtitle">Capture a área visível da aba atual. 100% local — nada é enviado para servidores.</p>
+        </header>
+
+        <div class="gb-grid gb-grid-2">
+          <div class="gb-card">
+            <strong>Nova captura</strong>
+            <div class="gb-row gb-gap-sm" style="margin-top:12px;">
+              <label class="gb-text-secondary" style="font-size:12px;">Formato:</label>
+              <select class="gb-select" id="screenshotFormat" style="width:auto;">
+                <option value="png">PNG</option>
+                <option value="jpeg">JPEG</option>
+              </select>
+            </div>
+            <div class="gb-row gb-gap-sm" style="margin-top:16px; flex-wrap:wrap;">
+              <button class="gb-btn gb-btn-primary" id="btnCapture">📸 Capturar aba atual</button>
+              <button class="gb-btn" id="btnCaptureCopy">📋 Capturar e copiar</button>
+            </div>
+            <p class="gb-text-muted" style="font-size:11px; margin-top:10px;">
+              Não funciona em páginas internas do navegador (chrome://, Chrome Web Store).
+            </p>
+          </div>
+
+          <div class="gb-card" id="screenshotPreviewCard" style="display:flex; align-items:center; justify-content:center; min-height:180px;">
+            <span class="gb-text-muted" id="screenshotPreviewEmpty" style="font-size:12px;">Nenhuma captura ainda.</span>
+            <img id="screenshotPreviewImg" alt="Pré-visualização da última captura" style="max-width:100%; border-radius: var(--gb-radius-md); display:none; box-shadow: var(--gb-shadow-md);" />
+          </div>
+        </div>
+
+        <div class="gb-card" style="margin-top:16px;">
+          <div class="gb-row" style="justify-content:space-between;">
+            <strong data-i18n="screenshotHistory">Histórico de capturas</strong>
+            <button class="gb-btn gb-btn-ghost" id="btnClearScreenshots">Limpar histórico</button>
+          </div>
+          <div class="gb-grid gb-grid-4" id="screenshotHistoryGrid" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- ===================== MODO ESCURO (novo) ===================== -->
+      <section class="gb-section" data-section="darkmode" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="darkModeTitle">Modo Escuro Universal</h1>
+          <p class="gb-text-secondary" data-i18n="darkModeSubtitle">Força um tema escuro em qualquer site, mesmo os que não têm dark mode nativo.</p>
+        </header>
+
+        <div class="gb-grid gb-grid-2">
+          <div class="gb-card">
+            <div class="gb-row" style="justify-content:space-between;">
+              <strong>Aba atual</strong>
+              <span class="gb-badge" id="darkModeStatusBadge">desativado</span>
+            </div>
+            <p class="gb-text-secondary" id="darkModeActiveTabLabel" style="font-size:12px; margin-top:6px;">—</p>
+            <button class="gb-btn gb-btn-primary" id="btnToggleDarkMode" style="margin-top:14px;">🌙 Alternar nesta aba</button>
+            <p class="gb-text-muted" style="font-size:11px; margin-top:10px;">
+              Ao ativar, o site fica marcado para reaplicar o modo escuro automaticamente nas próximas visitas.
+            </p>
+          </div>
+
+          <div class="gb-card">
+            <strong>Intensidade</strong>
+            <div class="gb-col gb-gap-md" style="margin-top:14px;">
+              <label class="gb-col gb-gap-xs">
+                <span class="gb-text-secondary" style="font-size:12px;">Brilho</span>
+                <input type="range" min="60" max="100" value="90" class="gb-slider" id="darkModeBrightness" />
+              </label>
+              <label class="gb-col gb-gap-xs">
+                <span class="gb-text-secondary" style="font-size:12px;">Contraste</span>
+                <input type="range" min="80" max="120" value="100" class="gb-slider" id="darkModeContrast" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="gb-card" style="margin-top:16px;">
+          <strong>Sites com modo escuro automático</strong>
+          <div id="darkModeOriginsList" class="gb-col gb-gap-xs" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <!-- ===================== ASSISTENTE IA (novo) ===================== -->
+      <section class="gb-section" data-section="ai" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="aiTitle">Assistente IA</h1>
+          <p class="gb-text-secondary" data-i18n="aiSubtitle">Conecte sua própria chave de API de um provedor de IA. Sua chave fica salva só neste navegador e nunca passa por servidores da GBDev — ela é usada apenas para falar direto com o provedor escolhido.</p>
+        </header>
+
+        <div class="gb-card" style="margin-top:16px;">
+          <strong>⚡ Configuração rápida — modelo padrão gratuito</strong>
+          <p class="gb-text-muted" style="font-size:11px; margin-top:6px;">
+            Não existe um modelo de IA "embutido" que funcione sem nenhuma chave — nenhuma extensão de navegador
+            consegue rodar um LLM completo local com qualidade real, e colocar uma chave paga fixa no código não é
+            seguro (qualquer pessoa poderia extrair e usar sua conta). O caminho honesto e que funciona de verdade:
+            um provedor com camada gratuita real. Este botão já deixa tudo pré-configurado — falta só colar sua
+            chave gratuita (leva menos de 1 minuto para gerar).
+          </p>
+          <div class="gb-row gb-gap-sm" style="margin-top:10px; flex-wrap:wrap;">
+            <button class="gb-btn gb-btn-primary" id="btnUseFreeAiPreset">Usar modelo gratuito padrão (OpenRouter)</button>
+            <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" class="gb-btn gb-btn-ghost">Gerar chave gratuita ↗</a>
+          </div>
+        </div>
+
+        <div class="gb-grid gb-grid-2" style="margin-top:16px;">
+          <div class="gb-card">
+            <strong>Provedor</strong>
+            <select class="gb-select" id="aiProvider" style="margin-top:10px;"></select>
+
+            <label class="gb-text-secondary" style="font-size:12px; display:block; margin-top:12px;">Chave de API</label>
+            <div class="gb-row gb-gap-xs" style="margin-top:4px;">
+              <input type="password" class="gb-input" id="aiApiKey" placeholder="cole sua chave aqui" />
+              <button class="gb-btn gb-btn-ghost gb-btn-icon" id="btnToggleKeyVisibility" data-gb-tooltip="Mostrar/ocultar">👁️</button>
+            </div>
+            <a id="aiProviderHelpLink" href="#" target="_blank" rel="noopener" class="gb-text-muted" style="font-size:11px; display:inline-block; margin-top:6px;">Onde consigo uma chave?</a>
+
+            <label class="gb-text-secondary" style="font-size:12px; display:block; margin-top:12px;">Modelo (opcional — vazio usa o padrão)</label>
+            <input type="text" class="gb-input" id="aiModel" placeholder="ex.: gpt-4o-mini" style="margin-top:4px;" />
+
+            <div id="aiCustomEndpointWrap" class="gb-hidden">
+              <label class="gb-text-secondary" style="font-size:12px; display:block; margin-top:12px;">URL do endpoint (compatível com OpenAI)</label>
+              <input type="text" class="gb-input" id="aiCustomEndpoint" placeholder="https://..." style="margin-top:4px;" />
+            </div>
+
+            <div class="gb-row gb-gap-md" style="margin-top:14px; flex-wrap:wrap;">
+              <label class="gb-col gb-gap-xs">
+                <span class="gb-text-secondary" style="font-size:11px;">Temperatura</span>
+                <input type="range" min="0" max="1" step="0.1" value="0.7" class="gb-slider" id="aiTemperature" style="width:140px;" />
+              </label>
+              <label class="gb-col gb-gap-xs">
+                <span class="gb-text-secondary" style="font-size:11px;">Máx. de tokens</span>
+                <input type="number" class="gb-input" id="aiMaxTokens" value="1024" min="128" max="4096" step="128" style="width:100px;" />
+              </label>
+            </div>
+
+            <button class="gb-btn gb-btn-primary" id="btnSaveAiConfig" style="margin-top:14px;">Salvar configuração</button>
+          </div>
+
+          <div class="gb-card gb-col" style="min-height:360px;">
+            <div class="gb-row" style="justify-content:space-between;">
+              <strong>Chat</strong>
+              <div class="gb-row gb-gap-xs">
+                <button class="gb-btn gb-btn-ghost" id="btnSummarizePage">📄 Resumir esta página</button>
+                <button class="gb-btn gb-btn-ghost" id="btnClearAiHistory">Limpar</button>
+              </div>
+            </div>
+            <div id="aiChatMessages" class="gb-col gb-gap-sm" style="flex:1; overflow-y:auto; margin-top:12px; max-height:320px;"></div>
+            <div class="gb-row gb-gap-sm" style="margin-top:12px;">
+              <input type="text" class="gb-input" id="aiChatInput" placeholder="Digite sua pergunta…" />
+              <button class="gb-btn gb-btn-primary" id="btnSendAiMessage">Enviar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CONFIGURAÇÕES ===================== -->
+      <section class="gb-section" data-section="settings" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="settingsTitle">Configurações</h1>
+        </header>
+
+        <div class="gb-grid gb-grid-2">
+          <div class="gb-card">
+            <strong data-i18n="settingsTheme">Tema</strong>
+            <div class="gb-col gb-gap-xs" id="themeOptionsList" style="margin-top:10px;">
+              <!-- Renderizado dinamicamente por options.js a partir de THEME_LIST (utils/theme.js) -->
+            </div>
+            <label class="gb-row gb-gap-sm" style="margin-top:10px;">
+              <span class="gb-switch"><input type="checkbox" id="autoDetectLightToggle" /><span class="gb-switch-track"><span class="gb-switch-thumb"></span></span></span>
+              <span class="gb-text-secondary" style="font-size:12px;" data-i18n="settingsAutoDetectLight">Detectar automaticamente páginas com tema claro e aplicar Modo Escuro Universal sozinho</span>
+            </label>
+            <hr class="gb-hr" />
+            <div class="gb-row gb-gap-md" style="flex-wrap:wrap;">
+              <label class="gb-col gb-gap-xs"><span class="gb-text-secondary" style="font-size:11px;">Cor primária</span><input type="color" id="colorPrimary" value="#58a6ff" /></label>
+              <label class="gb-col gb-gap-xs"><span class="gb-text-secondary" style="font-size:11px;">Cor secundária</span><input type="color" id="colorSecondary" value="#bc8cff" /></label>
+              <label class="gb-col gb-gap-xs"><span class="gb-text-secondary" style="font-size:11px;">Background</span><input type="color" id="colorBg" value="#0d1117" /></label>
+              <label class="gb-col gb-gap-xs"><span class="gb-text-secondary" style="font-size:11px;">Cards</span><input type="color" id="colorCards" value="#161b22" /></label>
+            </div>
+          </div>
+
+          <div class="gb-card">
+            <strong data-i18n="settingsLanguage">Idioma</strong>
+            <select class="gb-select" id="languageSelect" style="margin-top:10px;">
+              <option value="pt_BR">Português (Brasil)</option>
+              <option value="en">English</option>
+            </select>
+
+            <hr class="gb-hr" />
+            <label class="gb-row gb-gap-sm">
+              <span class="gb-switch"><input type="checkbox" id="notificationsToggle" /><span class="gb-switch-track"><span class="gb-switch-thumb"></span></span></span>
+              <span class="gb-text-secondary" style="font-size:12px;">Notificações</span>
+            </label>
+            <label class="gb-row gb-gap-sm" style="margin-top:8px;">
+              <span class="gb-switch"><input type="checkbox" id="highContrastToggle" /><span class="gb-switch-track"><span class="gb-switch-thumb"></span></span></span>
+              <span class="gb-text-secondary" style="font-size:12px;">Alto contraste (acessibilidade)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="gb-card" style="margin-top:16px;">
+          <strong>Comportamento geral</strong>
+          <div class="gb-col gb-gap-sm" style="margin-top:12px;">
+            <label class="gb-row gb-gap-sm">
+              <span class="gb-switch"><input type="checkbox" id="openDashboardOnClickToggle" /><span class="gb-switch-track"><span class="gb-switch-thumb"></span></span></span>
+              <span class="gb-text-secondary" style="font-size:12px;" data-i18n="settingsOpenDashboardOnClick">Abrir o Dashboard completo ao clicar no ícone (em vez do popup rápido)</span>
+            </label>
+            <label class="gb-row gb-gap-sm">
+              <span class="gb-switch"><input type="checkbox" id="confirmBeforeResetToggle" /><span class="gb-switch-track"><span class="gb-switch-thumb"></span></span></span>
+              <span class="gb-text-secondary" style="font-size:12px;" data-i18n="settingsConfirmReset">Pedir confirmação antes de restaurar os padrões de fábrica</span>
+            </label>
+            <label class="gb-row gb-gap-sm">
+              <span class="gb-switch"><input type="checkbox" id="darkModeAutoDefaultToggle" /><span class="gb-switch-track"><span class="gb-switch-thumb"></span></span></span>
+              <span class="gb-text-secondary" style="font-size:12px;" data-i18n="settingsDarkModeAutoDefault">Sugerir modo escuro automaticamente em novos sites visitados</span>
+            </label>
+          </div>
+          <p class="gb-text-muted" style="font-size:11px; margin-top:12px;">
+            As opções de verificação automática de atualização foram movidas para a aba <strong>Atualizações</strong>, no menu "Sistema".
+          </p>
+        </div>
+
+        <div class="gb-card" style="margin-top:16px;">
+          <strong>Backup e dados</strong>
+          <div class="gb-row gb-gap-sm" style="margin-top:12px; flex-wrap:wrap;">
+            <button class="gb-btn" id="btnExportBackup" data-i18n="settingsBackup">Exportar backup</button>
+            <button class="gb-btn" id="btnImportBackup" data-i18n="settingsRestore">Restaurar backup</button>
+            <input type="file" id="importFile" accept="application/json" hidden />
+            <button class="gb-btn gb-btn-ghost" id="btnClearCache" data-i18n="settingsClearCache">Limpar cache</button>
+            <button class="gb-btn gb-btn-ghost" id="btnClearHistory" data-i18n="settingsClearHistory">Limpar histórico</button>
+            <button class="gb-btn gb-btn-danger" id="btnResetAll" data-i18n="settingsReset">Restaurar padrões</button>
+          </div>
+          <p class="gb-text-muted" style="font-size:11px; margin-top:10px;" data-i18n="settingsBackupWarning">
+            Atenção: o backup exportado inclui sua chave de API de IA (se configurada), em texto simples. Guarde o arquivo com cuidado.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================== LOGS ===================== -->
+      <section class="gb-section" data-section="logs" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="logsTitle">Logs do sistema</h1>
+        </header>
+        <div class="gb-row gb-gap-sm" style="margin-bottom:12px;">
+          <button class="gb-btn" id="btnExportLogs" data-i18n="logsExport">Exportar logs</button>
+          <button class="gb-btn gb-btn-danger" id="btnClearLogs" data-i18n="logsClear">Limpar logs</button>
+        </div>
+        <div class="gb-card">
+          <table class="gb-table" id="logsTable">
+            <thead><tr><th>Hora</th><th>Nível</th><th>Origem</th><th>Mensagem</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===================== ATUALIZAÇÕES ===================== -->
+      <section class="gb-section" data-section="updates" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="updatesTitle">Atualizações</h1>
+          <p class="gb-text-secondary" data-i18n="updatesSubtitle">O Chrome não atualiza sozinho uma extensão carregada como pasta descompactada — isso é uma limitação de segurança do próprio navegador, não desta extensão. Esta tela verifica um feed de versão e avisa você quando existe algo novo, com um link direto para baixar a pasta atualizada.</p>
+        </header>
+
+        <div class="gb-grid gb-grid-2">
+          <div class="gb-card">
+            <div class="gb-row" style="justify-content:space-between;">
+              <span data-i18n="updatesInstalledVersion">Versão instalada</span>
+              <span class="gb-badge" id="currentVersionBadge">—</span>
+            </div>
+            <div class="gb-row" style="justify-content:space-between; margin-top:10px;">
+              <span class="gb-text-secondary" style="font-size:12px;" data-i18n="updatesLastChecked">Última verificação</span>
+              <span class="gb-text-muted" style="font-size:12px;" id="lastCheckedLabel">nunca</span>
+            </div>
+            <div class="gb-row" style="justify-content:space-between; margin-top:10px;">
+              <span class="gb-text-secondary" style="font-size:12px;" data-i18n="updatesStatus">Status</span>
+              <span class="gb-badge" id="updateStatusBadge">—</span>
+            </div>
+            <button class="gb-btn gb-btn-primary" id="btnCheckUpdates" style="margin-top:14px;" data-i18n="updatesCheckNow">Verificar agora</button>
+          </div>
+
+          <div class="gb-card">
+            <strong data-i18n="updatesAutoCheck">Verificação automática</strong>
+            <label class="gb-row gb-gap-sm" style="margin-top:12px;">
+              <span class="gb-switch"><input type="checkbox" id="autoCheckUpdatesToggle" /><span class="gb-switch-track"><span class="gb-switch-thumb"></span></span></span>
+              <span class="gb-text-secondary" style="font-size:12px;" data-i18n="settingsAutoCheckUpdates">Verificar atualizações automaticamente (a cada 12h + ao abrir o navegador)</span>
+            </label>
+            <label class="gb-text-secondary" style="font-size:12px; display:block; margin-top:14px;" data-i18n="updatesFeedUrlLabel">URL do feed de atualização (JSON)</label>
+            <input type="text" class="gb-input" id="updateFeedUrlInput" placeholder="https://seu-dominio.com/gbdev-update.json" style="margin-top:4px;" />
+            <p class="gb-text-muted" style="font-size:11px; margin-top:8px;" data-i18n="updatesFeedFormatHint">
+              Formato esperado: { "version": "2.2.0", "notes": "...", "url": "https://.../pasta-ou-zip-atualizado" }
+            </p>
+          </div>
+        </div>
+
+        <!-- ===================== NOVO (v2.2.0): update.json LOCAL ===================== -->
+        <div class="gb-grid gb-grid-2" style="margin-top:16px;">
+          <div class="gb-card">
+            <strong>Arquivo update.json local</strong>
+            <p class="gb-text-muted" style="font-size:11px; margin-top:6px;">
+              Alternativa ao feed por URL: aponte para um <code>update.json</code> salvo no seu computador
+              (ex.: dentro de Downloads, num pen drive, numa pasta sincronizada). O navegador exige que você
+              escolha o arquivo manualmente uma vez — depois disso, a permissão fica salva e não pede de novo.
+            </p>
+            <div class="gb-row gb-gap-sm" style="margin-top:12px; flex-wrap:wrap;">
+              <button class="gb-btn gb-btn-ghost" id="btnPickLocalUpdateFile">📁 Selecionar arquivo…</button>
+              <button class="gb-btn gb-btn-primary" id="btnCheckLocalUpdateFile">🔎 Verificar agora (arquivo local)</button>
+            </div>
+            <p class="gb-text-secondary" style="font-size:11px; margin-top:10px;" id="localUpdateFileStatus">Nenhum arquivo selecionado.</p>
+          </div>
+
+          <div class="gb-card">
+            <strong>Gerar update.json</strong>
+            <p class="gb-text-muted" style="font-size:11px; margin-top:6px;">
+              Monta a estrutura completa do arquivo de atualização (versão, notas, link de download) e deixa
+              você salvar direto no seu dispositivo.
+            </p>
+            <div class="gb-col gb-gap-xs" style="margin-top:10px;">
+              <input type="text" class="gb-input" id="genUpdateVersion" placeholder="Versão (ex: 2.2.0)" />
+              <textarea class="gb-input" id="genUpdateNotes" placeholder="Notas da versão" rows="2"></textarea>
+              <input type="text" class="gb-input" id="genUpdateUrl" placeholder="URL de download da pasta/zip atualizado" />
+            </div>
+            <button class="gb-btn gb-btn-primary" id="btnGenerateUpdateJson" style="margin-top:10px;">💾 Gerar e salvar update.json</button>
+          </div>
+        </div>
+
+        <div class="gb-card gb-hidden" id="updateAvailableCard" style="margin-top:16px;">
+          <div class="gb-row" style="justify-content:space-between;">
+            <strong id="updateAvailableTitle" data-i18n="updatesNewVersionFound">Nova versão disponível</strong>
+            <span class="gb-badge gb-badge-ok" id="updateLatestVersionBadge">—</span>
+          </div>
+          <p class="gb-text-secondary" style="font-size:12.5px; margin-top:8px; white-space:pre-wrap;" id="updateNotesText"></p>
+          <div class="gb-row gb-gap-sm" style="margin-top:14px; flex-wrap:wrap;">
+            <button class="gb-btn gb-btn-primary" id="btnDownloadUpdate" data-i18n="updatesDownload">📥 Baixar pasta atualizada</button>
+            <button class="gb-btn gb-btn-ghost" id="btnDismissUpdate" data-i18n="updatesDismiss">Dispensar este aviso</button>
+          </div>
+        </div>
+
+        <div class="gb-card" style="margin-top:16px;">
+          <strong data-i18n="updatesManualStepsTitle">Como atualizar manualmente (passo a passo)</strong>
+          <ol class="gb-manual-steps">
+            <li data-i18n="updatesStep1">Clique em "Baixar pasta atualizada" acima — isso leva à página/arquivo com a versão mais nova, disponibilizado por quem publica esta extensão.</li>
+            <li data-i18n="updatesStep2">Extraia o conteúdo baixado (se for um .zip) em uma pasta no seu computador.</li>
+            <li data-i18n="updatesStep3">Abra <code>chrome://extensions</code> no navegador.</li>
+            <li data-i18n="updatesStep4">Remova a versão antiga da GBDev Extension (botão "Remover"), ou substitua o conteúdo da pasta antiga pelo novo mantendo o mesmo caminho.</li>
+            <li data-i18n="updatesStep5">Clique em "Carregar sem compactação" e selecione a nova pasta — ou, se substituiu o conteúdo no mesmo lugar, clique no ícone de recarregar (🔄) no card da extensão.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== SOBRE ===================== -->
+      <section class="gb-section" data-section="about" hidden>
+        <header class="gb-section-header">
+          <h1 data-i18n="aboutTitle">Sobre a GBDev Extension</h1>
+        </header>
+        <div class="gb-card">
+          <p><strong>GBDev Extension v2</strong> — suíte multifuncional para Chrome (Manifest V3).</p>
+          <p class="gb-text-secondary">
+            Conversor local de mídia (FFmpeg/WebAssembly, 100% offline), Volume Booster via Web Audio API,
+            Modo Escuro Universal, Captura de Tela, Assistente IA (BYOK — sua própria chave de API),
+            painel de DNS seguro e camada de integração VPN pronta para provedores oficiais.
+          </p>
+          <p class="gb-text-muted" style="font-size:12px;">
+            Compatível com Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi e demais navegadores baseados em Chromium.
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
